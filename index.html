@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Каталог образовательных учреждений</title>
+
+  <link rel="stylesheet" href="styles/main.css?v=12" />
+
+  <script>window.catalogData = window.catalogData || {};</script>
+
+  <script src="data/perm.js"></script>
+  <script src="data/tatarstan.js"></script>
+  <script src="data/sverdlovsk.js"></script>
+  <script src="data/chelyabinsk.js"></script>
+  <script src="data/tyumen.js"></script>
+  <script src="data/kirov.js"></script>
+  <script src="data/penza.js"></script>
+  <script src="data/crimea.js"></script>
+  <script src="data/bashkortostan.js"></script>
+  <script src="data/rostov.js"></script>
+  <script src="data/krasnodar.js"></script>
+  <script src="data/krasnoyarsk.js"></script>
+  <script src="data/kaluga.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Каталог образовательных учреждений</h1>
+
+    <!-- Поиск по регионам -->
+    <div class="region-search-wrap">
+      <span class="region-search-icon">🔍</span>
+      <input
+        id="region-search"
+        class="region-search-input"
+        type="search"
+        placeholder="Найти регион..."
+        autocomplete="off"
+      />
+      <button class="region-search-clear" id="region-search-clear" hidden>✕</button>
+    </div>
+    <div class="region-no-results" id="region-no-results" hidden>Регион не найден</div>
+
+    <!-- Кнопки регионов — ТВОЙ СПИСОК, НЕ ТРОНУТ -->
+    <div class="region-buttons" role="tablist" aria-label="Выбор региона" id="region-buttons-list">
+      <button class="region-button active" data-region="Пермский край" role="tab">Пермский край</button>
+      <button class="region-button" data-region="Республика Татарстан" role="tab">Республика Татарстан</button>
+      <button class="region-button" data-region="Свердловская область" role="tab">Свердловская область</button>
+      <button class="region-button" data-region="Челябинская область" role="tab">Челябинская область</button>
+      <button class="region-button" data-region="Тюменская область" role="tab">Тюменская область</button>
+      <button class="region-button" data-region="Кировская область" role="tab">Кировская область</button>
+      <button class="region-button" data-region="Пензенская область" role="tab">Пензенская область</button>
+      <button class="region-button" data-region="Республика Крым" role="tab">Республика Крым</button>
+      <button class="region-button" data-region="Республика Башкортостан" role="tab">Республика Башкортостан</button>
+      <button class="region-button" data-region="Ростовская область" role="tab">Ростовская область</button>
+      <button class="region-button" data-region="Краснодарский край" role="tab">Краснодарский край</button>
+      <button class="region-button" data-region="Красноярский край" role="tab">Красноярский край</button>
+      <button class="region-button" data-region="Калужская область" role="tab">Калужская область</button>
+    </div>
+
+    <!-- Кнопка показать все / скрыть -->
+    <div class="region-toggle-wrap" id="region-toggle-wrap">
+      <button class="region-toggle-btn" id="region-toggle-btn" aria-expanded="false">
+        Показать все регионы <span class="region-toggle-count" id="region-toggle-count"></span> <span class="region-toggle-arrow">▼</span>
+      </button>
+    </div>
+
+    <div class="search-container">
+      <label for="search">Поиск по коду специальности или названию направления</label>
+      <input id="search" class="search-input" type="search" placeholder="Например: 09.02.07 или Информатика" />
+    </div>
+  </header>
+
+  <main>
+    <table class="catalog" aria-live="polite">
+      <thead>
+        <tr>
+          <th scope="col">№</th>
+          <th scope="col">Каталог специальностей среднего профессионального образования</th>
+          <th scope="col">Направления подготовки Номер / наименование специальности</th>
+        </tr>
+      </thead>
+      <tbody id="institutions-body"></tbody>
+    </table>
+    <div id="empty-state" class="empty-state" hidden>По вашему запросу ничего не найдено.</div>
+  </main>
+
+  <script src="scripts/main.js?v=12"></script>
+</body>
+</html>
+  <script src="scripts/main.js?v=11"></script>
+</body>
+</html>
